@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHN Vault 2027 | City Harvest Network</title>
+<meta name="description" content="Celebrating Pastor Rod Parsley’s 70th birthday. One gift of $70 unlocks the complete digital collection.">
+<meta name="theme-color" content="#CE8F18">
+<link rel="icon" type="image/png" href="images/emblem.png">
+<style>
+@font-face { font-family: "Marcellus"; src: url("fonts/marcellus.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --gold: #CE8F18;
+  --gold-light: #F2B843;
+  --gold-deep: #8F610B;
+  --ink: #231F20;
+  --steel: #3B3536;
+  --blue: #2F4F9E;
+  --white: #FFFFFF;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --display: "Marcellus", Georgia, serif;
+  --body: "Montserrat", Arial, sans-serif;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.vault a:focus-visible, .footer a:focus-visible { outline-color: var(--white); }
+.wrap { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -9999px; z-index: 10; padding: 12px 18px; background: var(--ink); color: var(--white); }
+.skip:focus { left: 12px; top: 12px; }
+
+/* Header and footer */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.header { background: var(--white); }
+.header .bar { padding-block: 14px; }
+.header img { height: 96px; width: auto; }
+.nav { display: flex; gap: 36px; font-size: 16px; font-weight: 600; }
+.nav a { padding-block: 12px; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.footer { background: var(--ink); color: var(--white); }
+.footer .bar { padding-block: 40px; }
+.footer img { height: 112px; width: auto; }
+
+/* Buttons */
+.buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 26px; border: 2px solid var(--ink); border-radius: 4px; font-size: 17px; font-weight: 600; transition: background-color .15s, color .15s; }
+.btn:hover { background: var(--ink); color: var(--white); }
+.btn-price { justify-content: space-between; gap: 20px; background: var(--ink); color: var(--white); }
+.btn-price b { padding-left: 20px; border-left: 1px solid currentColor; font-weight: 700; color: var(--gold-light); }
+.btn-price:hover { background: #000; }
+.btn-gold { min-height: 68px; border-color: var(--gold); background: var(--gold); color: var(--ink); font-size: 18px; font-weight: 700; }
+.btn-gold b { color: inherit; }
+.btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); color: var(--ink); }
+
+/* Vault door */
+.door { position: relative; aspect-ratio: 1; }
+.door > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.door-plate { position: absolute; inset: 4.5%; border-radius: 50%; background: conic-gradient(from 20deg, #231F20, #575051 9%, #2B2627 20%, #231F20 34%, #615A5B 46%, #2B2627 58%, #231F20 72%, #4C4546 84%, #231F20); }
+.door-photo { position: absolute; inset: 16.5%; width: 67%; height: 67%; border: 8px solid var(--gold-light); border-radius: 50%; object-fit: cover; object-position: 50% 6%; background: var(--ink); }
+.door-emblem { position: absolute; inset: 26%; width: 48%; height: 48%; }
+.wheel { transform-origin: 50% 50%; transition: transform .9s cubic-bezier(.3, .1, .2, 1); }
+.access:has(.btn:hover) .wheel, .access:has(.btn:focus-visible) .wheel { transform: rotate(90deg); }
+
+/* Hero */
+.hero { overflow: hidden; background: var(--gold); }
+.hero .wrap { position: relative; display: flex; align-items: center; min-height: 740px; padding-block: 64px; }
+.hero-text { position: relative; z-index: 1; width: 50%; display: flex; flex-direction: column; gap: 26px; }
+.hero-kicker { font-weight: 700; }
+.hero h1 { font-size: clamp(60px, 7.8vw, 116px); line-height: .98; letter-spacing: -.02em; }
+.hero-sub { font-size: 20px; font-weight: 500; text-wrap: balance; }
+.hero .door { position: absolute; top: 50%; right: -70px; width: 900px; transform: translateY(-50%); }
+
+/* Collections */
+.vault { background: var(--ink); color: var(--white); padding-block: clamp(56px, 7vw, 96px); }
+.vault-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 40px; margin-bottom: clamp(28px, 3.4vw, 48px); }
+.vault-head p { max-width: 400px; text-wrap: balance; color: #D9D3D4; }
+h2 { font-size: clamp(44px, 5.4vw, 76px); line-height: 1; letter-spacing: -.015em; }
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(300px, auto); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.wall li { display: flex; min-width: 0; }
+.box { --num: 76px; --name: 27px; --art: 112px; position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 28px; }
+.box-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.box-num { padding-top: .06em; font-family: var(--display); font-size: var(--num); line-height: .8; letter-spacing: -.03em; }
+.box-art { flex: none; width: var(--art); height: auto; margin-left: auto; transition: transform .2s; }
+.box h3 { margin-top: auto; padding-top: 20px; font-size: var(--name); line-height: 1.1; }
+.box-link { align-self: flex-start; margin-top: 14px; border-bottom: 2px solid currentColor; font-size: 15px; font-weight: 600; }
+.box:hover .box-art { transform: translateY(-6px); }
+.wide { grid-column: span 2; }
+.wide .box { --num: 104px; --name: 36px; --art: 172px; }
+.wide h3 { max-width: 460px; }
+.large { grid-row: span 2; }
+.large .box { --num: 300px; --name: 68px; --art: 270px; padding: 40px; }
+.large .box-art { position: absolute; right: 40px; bottom: 40px; }
+.is-gold { background: var(--gold); color: var(--ink); }
+.is-white { background: var(--white); color: var(--ink); }
+.is-white .box-num { color: #9C6A0B; }
+.is-steel { background: var(--steel); }
+.is-steel .box-num { color: var(--gold-light); }
+.is-blue { background: var(--blue); }
+
+/* Access */
+.access { overflow: hidden; background: var(--white); }
+.access .wrap { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 520px; padding-block: 64px; }
+.access .door { position: absolute; top: 50%; left: -90px; width: 680px; transform: translateY(-50%); }
+.access-text { position: relative; z-index: 1; width: 46%; display: flex; flex-direction: column; gap: 22px; }
+.access-text p { font-size: 20px; text-wrap: balance; }
+
+/* Buy bar: phones only. Sticks to the bottom while someone browses the collections. */
+.buybar { display: none; }
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(260px, auto); }
+  .large { grid-row: auto; }
+  .large .box { --num: 230px; --name: 56px; --art: 230px; }
+  .hero .wrap { min-height: 640px; }
+  .hero .door { width: min(640px, 72vw); right: -140px; }
+  .access .door { width: 520px; left: -160px; }
+}
+
+/* Phone and small tablet */
+@media (max-width: 760px) {
+  :root { --door: min(116vw, 600px); }
+  body { font-size: 17px; }
+  .header .bar { flex-wrap: nowrap; padding-block: 8px; }
+  .header img { height: 64px; }
+  .nav { gap: 8px; font-size: 14px; }
+  .nav a { display: flex; align-items: center; min-height: 48px; padding: 0 6px; }
+  .nav a:last-child { margin-right: -6px; }
+
+  .hero .wrap, .access .wrap { flex-direction: column; align-items: stretch; min-height: 0; }
+  .hero .wrap { padding-block: 28px 0; }
+  .hero-text, .access-text { width: 100%; }
+  .hero-text { gap: 16px; }
+  .hero h1 { font-size: clamp(52px, 16.4vw, 92px); }
+  .hero-sub, .access-text p { font-size: 18px; }
+  .hero .buttons { gap: 4px; margin-top: 4px; }
+  .hero .buttons .btn:not(.btn-price) { min-height: 48px; border: 0; background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .buttons .btn { flex: 1 1 100%; }
+  .hero .door { position: relative; top: auto; right: auto; left: 50%; width: var(--door); margin: 12px 0 calc(var(--door) * -.17); transform: translateX(-50%); }
+
+  .vault { padding-bottom: 0; }
+  .wall { grid-auto-rows: minmax(212px, auto); gap: 10px; }
+  .box { --num: 50px; --name: 20px; --art: 62px; padding: 18px; }
+  .wide .box { --num: 76px; --name: 28px; --art: 112px; }
+  .large .box { --num: 150px; --name: 40px; --art: 128px; padding: 24px 18px; }
+  .large .box-art { right: 18px; bottom: 24px; }
+
+  .buybar { position: sticky; bottom: 0; z-index: 2; display: block; margin-top: 24px; padding: 10px var(--gutter); background: var(--ink); border-top: 1px solid #575051; }
+  .buybar .btn { display: flex; min-height: 56px; }
+
+  .access .wrap { padding-block: 24px 48px; }
+  .access .door { position: relative; top: auto; left: auto; width: 82%; max-width: 420px; margin: 0 auto 28px; transform: none; }
+
+  .footer .bar { flex-direction: column; justify-content: center; padding-block: 36px; }
+  .footer .nav { gap: 20px; font-size: 16px; }
+  .footer .nav a:last-child { margin-right: 0; }
+}
+
+/* Small phone */
+@media (max-width: 380px) {
+  .header img { height: 56px; }
+  .nav { gap: 2px; }
+  h2 { font-size: 40px; }
+  .box { --num: 42px; --name: 18px; --art: 46px; padding: 16px; }
+  .box-link { font-size: 14px; white-space: nowrap; }
+  .wide .box { --num: 68px; --name: 25px; --art: 96px; }
+  .large .box { --num: 132px; --name: 36px; --art: 100px; }
+}
+
+/* Smallest phones */
+@media (max-width: 340px) {
+  .box { padding: 14px; }
+  .box-link { font-size: 13px; }
+  .buttons .btn, .buybar .btn { padding-inline: 18px; font-size: 16px; white-space: nowrap; }
+}
+
+/* Phone turned sideways: text and portrait sit side by side again */
+@media (min-width: 560px) and (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .header img { height: 52px; }
+  .header .bar { padding-block: 4px; }
+  .hero .wrap, .access .wrap { flex-direction: row; align-items: center; min-height: 0; padding-block: 16px; }
+  .hero-text { width: 56%; gap: 10px; }
+  .hero-kicker { font-size: 16px; }
+  .hero h1 { font-size: 44px; }
+  .hero-sub { font-size: 16px; }
+  .hero .buttons .btn { flex: 0 1 auto; min-height: 48px; padding-inline: 18px; font-size: 16px; }
+  .hero .door { position: absolute; top: 50%; left: auto; right: -30px; width: 360px; margin: 0; transform: translateY(-50%); }
+  .door-photo { border-width: 5px; }
+  .access .door { position: absolute; top: 50%; left: -50px; width: 360px; margin: 0; transform: translateY(-50%); }
+  .access-text { width: 50%; }
+  h2 { font-size: 42px; }
+  .wall { grid-auto-rows: minmax(190px, auto); }
+  .box { --num: 56px; --name: 22px; --art: 76px; padding: 20px; }
+  .wide .box { --num: 72px; --name: 28px; --art: 116px; }
+  .large .box { --num: 120px; --name: 38px; --art: 150px; padding: 24px; }
+  .large .box-art { right: 28px; bottom: 24px; }
+  .buybar { padding-block: 6px; }
+  .buybar .btn { min-height: 48px; }
+}
+
+/* Touch screens: respond to a tap, not to hover */
+@media (hover: none) {
+  .box:hover .box-art { transform: none; }
+  .box, .btn { -webkit-tap-highlight-color: transparent; transition: transform .12s; }
+  .box:active, .btn:active { transform: scale(.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared vault door artwork, reused by the hero and the access section -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="door-bolts" viewBox="0 0 1000 1000">
+    <circle cx="500" cy="500" r="466" fill="none" stroke="#231F20" stroke-width="52" pathLength="16" stroke-dasharray=".2 .8"/>
+  </symbol>
+  <!-- 70 tick marks, one for each year -->
+  <symbol id="door-dial" viewBox="0 0 1000 1000">
+    <g fill="none">
+      <circle cx="500" cy="500" r="446" stroke="#CE8F18" stroke-width="3"/>
+      <circle cx="500" cy="500" r="423" stroke="#F2B843" stroke-width="24" pathLength="70" stroke-dasharray=".13 .87"/>
+      <circle cx="500" cy="500" r="400" stroke="#CE8F18" stroke-width="3"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap bar">
+    <a href="#main" aria-label="City Harvest Network home"><img src="images/logo.png" alt="City Harvest Network" width="582" height="495"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#vault">Resources</a>
+      <a href="#access">Vault Access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="hero-kicker">CHN Vault 2027</p>
+        <h1>Unlock 70<br>Years of<br>Legacy</h1>
+        <p class="hero-sub">Celebrating Pastor Rod Parsley’s 70th birthday</p>
+        <div class="buttons">
+          <a class="btn btn-price" href="#access">Get Vault Access <b>$70</b></a>
+          <a class="btn" href="#vault">Explore Resources</a>
+        </div>
+      </div>
+      <div class="door">
+        <svg aria-hidden="true"><use href="#door-bolts"/></svg>
+        <div class="door-plate"></div>
+        <svg aria-hidden="true"><use href="#door-dial"/></svg>
+        <svg viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-dasharray=".001 .999"><circle cx="500" cy="500" r="369" stroke="#171314" stroke-width="34" pathLength="20"/><circle cx="500" cy="500" r="369" stroke="#CE8F18" stroke-width="25" pathLength="20"/><circle cx="497" cy="496" r="369" stroke="#F7CF78" stroke-width="9" pathLength="20"/></g></svg>
+        <img class="door-photo" src="images/pastor-rod-parsley.jpg" srcset="images/pastor-rod-parsley-640.jpg 640w, images/pastor-rod-parsley.jpg 1200w" sizes="(max-width: 760px) 78vw, 603px" fetchpriority="high" alt="Pastor Rod Parsley smiling in a blue plaid jacket" width="1200" height="1681">
+      </div>
+    </div>
+  </section>
+
+  <section class="vault" id="vault">
+    <div class="wrap">
+      <div class="vault-head">
+        <h2>Inside the Vault</h2>
+        <p>Seven collections from Pastor Rod Parsley, all opened with one gift.</p>
+      </div>
+
+      <!-- LINKS TO REPLACE: each box points to #access until its collection page exists. -->
+      <ul class="wall">
+        <li class="wide large">
+          <a class="box is-gold" href="#access">
+            <div class="box-top"><span class="box-num">70</span>
+              <svg class="box-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 8h64v86H40z" fill="#8F610B"/><path d="M28 16h64v88H28z" fill="#231F20"/><path d="M16 24h64v90H16z" fill="#FFF"/><path d="M26 38h34M26 52h6M37 52h33M37 61h26M26 74h6M37 74h33M37 83h22M26 96h6M37 96h28" stroke="#231F20" stroke-width="4" fill="none"/></svg></div>
+            <h3>Sermon<br>Outlines</h3>
+            <span class="box-link">Browse Sermons</span>
+          </a>
+        </li>
+        <li>
+          <a class="box is-white" href="#access">
+            <div class="box-top"><span class="box-num">70</span>
+              <svg class="box-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 50 60 12l52 38v58H8z" fill="#231F20"/><path d="M26 28h68v56H26z" fill="#CE8F18"/><path d="M60 34v32M49 45h22" stroke="#FFF" stroke-width="6"/><path d="M8 54l52 34 52-34v54H8z" fill="#231F20"/><path d="M10 106l38-30M110 106 72 76" stroke="#FFF" stroke-width="3"/></svg></div>
+            <h3>Offering Outlines</h3>
+            <span class="box-link">Browse Outlines</span>
+          </a>
+        </li>
+        <li>
+          <a class="box is-steel" href="#access">
+            <div class="box-top"><span class="box-num">70</span>
+              <svg class="box-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M56 98h60v12H56z" fill="#FFF"/><circle cx="56" cy="58" r="52" fill="#CE8F18"/><g fill="#3B3536"><circle cx="56" cy="27" r="12"/><circle cx="85.5" cy="48.4" r="12"/><circle cx="74.2" cy="83.1" r="12"/><circle cx="37.8" cy="83.1" r="12"/><circle cx="26.5" cy="48.4" r="12"/></g><circle cx="56" cy="58" r="6" fill="#FFF"/></svg></div>
+            <h3>Altar Call Moments</h3>
+            <span class="box-link">Watch Moments</span>
+          </a>
+        </li>
+        <li class="wide">
+          <a class="box is-blue" href="#access">
+            <div class="box-top"><span class="box-num">70</span>
+              <svg class="box-art" viewBox="0 0 150 104" aria-hidden="true"><path d="M4 18h142v82H4z" fill="#16285A"/><path d="M75 20C58 6 32 4 12 10v78c20-5 46-3 63 9z" fill="#FFF"/><path d="M75 20c17-14 43-16 63-10v78c-20-5-46-3-63 9z" fill="#E6EAF5"/><path d="M43 26v44M30 40h26" stroke="#CE8F18" stroke-width="7"/><path d="M88 30c12-6 25-8 38-7M88 44c12-6 25-8 38-7M88 58c12-6 25-8 38-7M88 72c12-6 25-8 38-7" stroke="#2F4F9E" stroke-width="4" fill="none"/></svg></div>
+            <h3>Scriptures That Changed Pastor Rod Parsley’s Life</h3>
+            <span class="box-link">Read Scriptures</span>
+          </a>
+        </li>
+        <li>
+          <a class="box is-steel" href="#access">
+            <div class="box-top"><span class="box-num">70</span>
+              <svg class="box-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M36 6l66 8-10 84-66-8z" fill="#FFF"/><path d="M14 22h74v92H14z" fill="#CE8F18"/><path d="M14 22h14v92H14z" fill="#8F610B"/><path d="M66 60h30v18H66z" fill="#231F20"/><circle cx="77" cy="69" r="4" fill="#F2B843"/></svg></div>
+            <h3>Tips from Legacy</h3>
+            <span class="box-link">Read Tips</span>
+          </a>
+        </li>
+        <li>
+          <a class="box is-white" href="#access">
+            <div class="box-top"><span class="box-num">70</span>
+              <svg class="box-art" viewBox="0 0 120 120" aria-hidden="true"><path d="M6 14h24v94H6z" fill="#231F20"/><path d="M33 28h18v80H33z" fill="#CE8F18"/><path d="M54 8h24v100H54z" fill="#2F4F9E"/><path d="M82 26l18-5 17 83-18 5z" fill="#231F20"/><path d="M6 30h24M6 90h24M33 42h18M33 94h18M54 26h24M54 34h24M54 90h24M86 42l17-5M97 96l17-5" stroke="#FFF" stroke-width="3.5"/></svg></div>
+            <h3>Digital Downloads of Pastor Parsley’s Books</h3>
+            <span class="box-link">Browse Books</span>
+          </a>
+        </li>
+        <li class="wide">
+          <a class="box is-gold" href="#access">
+            <div class="box-top">
+              <svg class="box-art" viewBox="0 0 150 104" aria-hidden="true"><path d="M10 40v24M24 28v48M38 38v28M112 38v28M126 28v48M140 40v24" stroke="#FFF" stroke-width="6"/><path d="M54 24a21 21 0 0 1 42 0v26a21 21 0 0 1-42 0z" fill="#231F20"/><path d="M54 24h16M54 36h16M54 48h16M80 24h16M80 36h16M80 48h16" stroke="#CE8F18" stroke-width="4"/><path d="M46 46v6a29 29 0 0 0 58 0v-6M75 81v18M56 100h38" stroke="#231F20" stroke-width="6" fill="none"/></svg></div>
+            <h3>Recorded Interviews with Pastor Rod Parsley</h3>
+            <span class="box-link">Watch Interviews</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="buybar">
+      <!-- LINK TO REPLACE: same checkout URL as the final button. -->
+      <a class="btn btn-price btn-gold" href="#access">Get Vault Access <b>$70</b></a>
+    </div>
+  </section>
+
+  <section class="access" id="access">
+    <div class="wrap">
+      <div class="door" aria-hidden="true">
+        <svg><use href="#door-bolts"/></svg>
+        <div class="door-plate"></div>
+        <svg><use href="#door-dial"/></svg>
+        <svg class="wheel" viewBox="0 0 1000 1000"><g fill="none" stroke="#CE8F18"><path d="M500 130v740M130 500h740M238 238l524 524M762 238 238 762" stroke-width="30"/><circle cx="500" cy="500" r="345" stroke-width="26"/><circle cx="500" cy="500" r="345" stroke="#F7CF78" stroke-width="4"/></g><circle cx="500" cy="500" r="262" fill="#231F20"/></svg>
+        <img class="door-emblem" src="images/emblem.png" alt="" width="549" height="549">
+      </div>
+      <div class="access-text">
+        <h2>Get Vault Access</h2>
+        <p>One gift unlocks the complete digital collection.</p>
+        <div class="buttons">
+          <!-- LINK TO REPLACE: put the checkout or giving page URL here. -->
+          <a class="btn btn-price btn-gold" href="#access">Get Vault Access <b>$70</b></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap bar">
+    <img src="images/logo-light.png" alt="City Harvest Network" width="582" height="495">
+    <nav class="nav" aria-label="Footer">
+      <a href="#vault">Resources</a>
+      <a href="#access">Vault Access</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
