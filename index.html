@@ -5,176 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHN Vault 2027 | City Harvest Network</title>
 <meta name="description" content="Celebrating Pastor Rod Parsley’s 70th birthday. One gift of $70 unlocks the complete digital collection.">
-<meta name="theme-color" content="#CE8F18">
+<meta name="theme-color" content="#10171F">
 <link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="preload" href="fonts/libre-caslon-display.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Libre Caslon Display"; src: url("fonts/libre-caslon-display.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Montserrat"; src: url("fonts/montserrat.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Vault Serif"; src: url("fonts/liberationserif-regular.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Vault Sans"; src: url("fonts/liberationsans-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Vault Sans"; src: url("fonts/liberationsans-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
-  --gold: #CE8F18;
-  --ink: #231F20;
-  --blue: #2F4F9E;
-  --white: #FFFFFF;
-  --edge: clamp(20px, 4.5vw, 72px);
-  --serif: "Libre Caslon Display", "Times New Roman", serif;
-  --sans: "Montserrat", Arial, sans-serif;
+  --navy: #10171F;
+  --navy-deep: #0F161E;
+  --navy-raised: #171E28;
+  --line: #2D343E;
+  --cream: #FBF4E6;
+  --gold: #E0BB77;
+  --gold-text: #EFD3A0;
+  --bronze: #7A6853;
+  --bronze-dark: #3A2A1B;
+  --gutter: 4.5vw;
+  --serif: "Vault Serif", "Times New Roman", Times, serif;
+  --sans: "Vault Sans", Arial, Helvetica, sans-serif;
 }
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ink); color: var(--ink); font: 500 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+html { font-size: clamp(12px, 1.11111vw, 28px); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--navy); color: var(--cream); font: 400 18px/1.5 var(--sans); }
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
-img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+img { display: block; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-h2 { font-size: clamp(46px, 6.6vw, 104px); line-height: 1; letter-spacing: -.02em; }
-.skip { position: absolute; left: -9999px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--white); }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.skip { position: absolute; left: -9999px; z-index: 9; padding: 12px 18px; background: var(--gold); color: #17120A; }
 .skip:focus { left: 12px; top: 12px; }
 
-/* Actions */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 34px; background: var(--ink); color: var(--white); font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color .2s, color .2s; }
-.btn:hover { background: var(--white); color: var(--ink); }
-.btn-gold { background: var(--gold); color: var(--ink); }
-.link { display: inline-block; padding-bottom: 3px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-size .35s; }
-a.link:hover, a:hover > .cap .link { background-size: 0 1px; }
+/* Header */
+.header { display: flex; align-items: center; justify-content: space-between; height: 5.3125rem; padding: 0 var(--gutter); border-bottom: 1px solid var(--line); }
+.brand { font-size: 1rem; font-weight: 700; letter-spacing: .186em; white-space: nowrap; }
+.nav { display: flex; gap: 2.3438rem; font-size: 1.0781rem; font-weight: 700; white-space: nowrap; }
+.nav a { padding: 0.625rem 0; }
+.nav a:hover { color: var(--gold); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5625rem; padding: 0 1.4375rem; border: 1.5px solid var(--gold); border-radius: 0.25rem; background: var(--gold); color: #17120A; font-size: 1.0781rem; font-weight: 700; white-space: nowrap; transition: background-color .15s, border-color .15s; }
+.btn:hover { background: #EDCD90; border-color: #EDCD90; }
+.btn-line { background: rgba(9, 13, 19, .35); border-color: #E9E4DA; color: #FFF; }
+.btn-line:hover { background: rgba(255, 255, 255, .12); border-color: #FFF; }
 
 /* Hero */
-.hero { --h: clamp(520px, min(100svh, 70vw), 1080px); position: relative; height: var(--h); overflow: hidden; background: radial-gradient(75% 90% at 34% 42%, #DDA234 0, #CE8F18 62%, #C28411 100%); }
-.top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px var(--edge); }
-.top img { width: auto; height: 60px; }
-.top nav { display: flex; flex: none; white-space: nowrap; gap: 40px; font-size: 15px; font-weight: 600; }
-.top nav a { padding: 10px 0; }
-.portrait { position: absolute; z-index: 1; left: 0; bottom: 0; height: calc(100% - 92px); width: auto; max-width: none; }
-.hero-text { position: absolute; z-index: 2; left: max(45%, calc((var(--h) - 92px) * .71 + 28px)); right: var(--edge); top: 92px; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 56px; }
-.hero h1 { font-size: min(12.4vw, calc(var(--h) * .215), 232px); line-height: .9; letter-spacing: -.03em; margin-left: -.03em; padding-bottom: .14em; }
-.hero-sub { margin-top: 20px; font-size: 19px; line-height: 1.55; text-wrap: balance; }
-.hero-sub b { display: block; font-weight: 700; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 34px; margin-top: 34px; }
+.hero { display: grid; grid-template-columns: 60.93% 1fr; height: 37.5rem; border-bottom: 1px solid #3A3630; }
+.hero-text { position: relative; display: flex; flex-direction: column; justify-content: center; padding-left: var(--gutter); background: #0A0F16 url("images/vault-hero.webp") 100% 50% / cover no-repeat; }
+.eyebrow { color: var(--gold); margin-bottom: 1.4688rem; font-size: 0.9375rem; font-weight: 700; letter-spacing: .187em; line-height: 1.5; }
+.hero h1 { font-size: 5.875rem; line-height: .945; letter-spacing: -.051em; }
+.sub { margin: 1.5rem 0 2.3438rem; font-size: 1.3125rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.9375rem; }
+.portrait { width: 100%; height: 100%; min-width: 0; object-fit: cover; object-position: 50% 0; border-left: 1px solid #6A5238; }
 
 /* Collections */
-.vault { padding: clamp(72px, 10vw, 152px) var(--edge) clamp(72px, 9vw, 136px); background: var(--ink); color: var(--white); }
-.inner { max-width: 1520px; margin: 0 auto; }
-.vault-head { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: 20px 28px; margin-bottom: clamp(36px, 5vw, 72px); }
-.vault-head p { max-width: 380px; color: #D8D2D0; text-wrap: balance; }
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 28px; list-style: none; }
-.grid li { grid-column: span 4; grid-row: span 2; display: grid; grid-template-rows: subgrid; }
-.grid .w8 { grid-column: span 8; }
-.grid .w6 { grid-column: span 6; }
-.item { grid-row: span 2; display: grid; grid-template-rows: subgrid; }
-.pic { position: relative; min-height: 0; overflow: hidden; background: #38322F; }
-.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
-.w8 .pic { aspect-ratio: 3 / 2; }
-.w6 .pic { aspect-ratio: 8 / 7; }
-.item:hover .pic img { transform: scale(1.025); }
-.cap { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 28px; padding: 20px 0 clamp(48px, 5vw, 76px); }
-.cap h3 { font-size: clamp(25px, 2.35vw, 36px); line-height: 1.12; letter-spacing: -.005em; }
-.grid li:not(.w8):not(.w6) .cap { flex-direction: column; justify-content: flex-start; }
-.w6 h3, .w8 h3 { max-width: 13em; }
-.buybar { display: none; }
+.vault { padding: 3.125rem var(--gutter) 3.8rem; background: var(--navy-deep); }
+.vault-head { display: flex; align-items: center; gap: 1.6875rem; }
+.vault-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #7A6040, #4A3F33); }
+h2 { font-size: 3.3125rem; line-height: 1.2; letter-spacing: -.035em; }
+.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin-top: 1.25rem; border: 1px solid #66533B; padding: 0.5rem; background: var(--bronze-dark); box-shadow: 0 1.5rem 3.75rem rgba(4, 7, 14, .55); list-style: none; }
+.wall li { display: flex; outline: 2px solid var(--bronze); min-width: 0; }
+.cell { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; min-height: 18.0625rem; padding: 1.125rem 1.1875rem 1.375rem; background: #0C0906 var(--img) 100% 50% / 100% 100% no-repeat; text-shadow: 0 2px 0.5rem rgba(0, 0, 0, .8); }
+.cell .num { color: var(--gold-text); font: 400 3.125rem/3.9688rem var(--serif); letter-spacing: -.04em; }
+.cell h3 { font-size: 1.85rem; line-height: 1.9375rem; }
+.go { display: inline-flex; align-items: center; gap: 0.8125rem; min-height: 2.5625rem; margin-top: auto; padding: 0 0.75rem; border: 1px solid #9C8A60; background: rgba(12, 9, 6, .55); color: #F6DDAE; font-size: 1rem; font-weight: 700; white-space: nowrap; text-shadow: none; transition: background-color .15s, color .15s; }
+.go svg { width: 0.4375rem; height: 0.6875rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.cell:hover .go { background: var(--gold); border-color: var(--gold); color: #17120A; }
+.wall .wide { grid-column: 1 / -1; }
+.wide .cell { flex-direction: row; align-items: center; justify-content: space-between; min-height: 8.1875rem; padding: 0 1.8125rem; }
+.wide .go { margin: 0; background: rgba(20, 14, 9, .78); }
 
-/* Full-width bands */
-.band { position: relative; display: flex; align-items: center; min-height: clamp(520px, 50vw, 860px); overflow: hidden; color: var(--white); }
-.band > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
-.band-text { position: relative; width: 50%; padding: 72px 0 72px var(--edge); }
-.band-text p { margin-top: 24px; font-size: 19px; max-width: 420px; text-wrap: balance; }
-.interviews { background: #2D2928; }
-.interviews h2 { font-size: clamp(42px, 5.4vw, 88px); }
-.interviews .link { margin-top: 34px; font-size: 16px; }
-.access { background: #3C5BA8; }
-.access h2 { font-size: clamp(44px, 5.7vw, 92px); }
-.access .btn { margin-top: 38px; min-height: 66px; padding: 0 40px; font-size: 17px; }
+/* Access */
+.access { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 9.3125rem; padding: 0 var(--gutter); border-top: 1px solid var(--line); background: var(--navy-raised); }
+.access h2 { font-size: 2.8125rem; line-height: 1.05; letter-spacing: -.042em; }
+.access p { font-size: 1.1594rem; line-height: 1.5; }
+.footer { padding: 1rem var(--gutter); min-height: 3.625rem; color: #C9C6C0; font-size: 0.9313rem; line-height: 1.625rem; }
 
-/* Footer */
-.footer { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 64px var(--edge); background: var(--white); }
-.footer img { width: 200px; height: auto; }
-.footer nav { display: flex; gap: 40px; font-size: 15px; font-weight: 600; }
-.footer nav a { padding: 12px 0; }
-
-/* Tablets */
-@media (max-width: 1024px) {
-  .hero h1 { font-size: calc(var(--h) * .172); }
-  .hero-text { padding-bottom: 36px; }
-  .hero-sub { margin-top: 10px; font-size: 17px; }
-  .actions { margin-top: 26px; }
-  .actions .link { display: none; }
+/* Tablet */
+@media (max-width: 1099px) {
+  html { font-size: 15px; }
+  .hero { height: 34rem; }
+  .hero h1 { font-size: 8.4vw; }
+  .sub { font-size: 1.15rem; margin: 1.1rem 0 1.6rem; }
+  .cell { aspect-ratio: 1.5; min-height: 0; padding: 1rem 1.1rem 1.2rem; }
+  .cell .num { font-size: 2.6rem; line-height: 1.2; }
+  .cell h3 { font-size: 1.55rem; line-height: 1.1; }
+  .wide .cell { aspect-ratio: auto; min-height: 8rem; }
+}
+@media (max-width: 960px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Phones and small tablets, upright */
-@media (max-width: 760px) {
-  body { font-size: 16px; }
-  .top { padding-block: 16px; }
-  .top img { height: 46px; }
-  .top nav { gap: 18px; font-size: 14px; }
-  .top nav a { padding: 12px 0; }
-  .top nav a:first-child { display: none; }
-
-  .hero { height: auto; background: radial-gradient(90% 50% at 50% 74%, #DDA234 0, #CE8F18 70%); }
-  .hero-text { position: relative; inset: auto; padding: 100px var(--edge) 0; }
-  .hero h1 { font-size: clamp(60px, 20vw, 140px); }
-  .hero-sub { margin-top: 8px; font-size: 16px; line-height: 1.5; }
-  .actions { margin-top: 22px; gap: 14px 24px; }
-  .actions .btn { flex: 1 1 100%; }
-  .actions .link { display: none; }
-  .portrait { position: relative; width: 100%; max-width: 560px; height: auto; margin-top: 14px; margin-bottom: -22%; }
-
-  .vault { padding-bottom: 0; }
-  .vault-head { grid-template-columns: 1fr; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
-  .grid li, .grid .w6 { grid-column: span 1; }
-  .grid .w8 { grid-column: 1 / -1; }
-  .grid li:not(.w8) .pic { aspect-ratio: 3 / 4; }
-  .grid .cap, .grid li:not(.w8):not(.w6) .cap { flex-direction: column; justify-content: flex-start; gap: 10px; padding: 14px 0 40px; }
-  .cap h3 { font-size: 22px; }
-  .w8 h3 { font-size: 29px; }
-  .buybar { position: sticky; z-index: 4; bottom: 0; display: block; margin: 0 calc(var(--edge) * -1); padding: 10px var(--edge) 12px; background: var(--ink); }
-  .buybar .btn { display: flex; min-height: 56px; }
-
-  .band { flex-direction: column; align-items: stretch; min-height: 0; }
-  .band > img { position: relative; order: 2; height: auto; aspect-ratio: 1; }
-  .band-text { width: auto; padding: 64px var(--edge) 0; }
-  .band-text p { margin-top: 16px; font-size: 17px; }
-  .interviews > img { margin-top: -40px; object-position: 96% 50%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
-  .interviews .link { margin-top: 24px; padding-top: 10px; }
-  .access > img { margin-top: 8px; object-position: 88% 50%; -webkit-mask-image: linear-gradient(transparent, #000 22%); mask-image: linear-gradient(transparent, #000 22%); }
-  .access .btn { display: flex; margin-top: 28px; }
-
-  .footer { flex-direction: column; gap: 28px; padding-block: 52px 40px; }
-  .footer img { width: 176px; }
+/* Phone */
+@media (max-width: 700px) {
+  :root { --gutter: 20px; }
+  html { font-size: 16px; }
+  .header { height: 64px; }
+  .brand { font-size: 13px; letter-spacing: .14em; }
+  .nav { font-size: 15px; }
+  .nav a { padding: 13px 0; }
+  .nav a:first-child { display: none; }
+  .hero { display: flex; flex-direction: column; height: auto; }
+  .hero-text { padding: 44px var(--gutter) 40px; background-image: linear-gradient(90deg, rgba(8, 12, 18, .55), rgba(8, 12, 18, 0) 75%), url("images/vault-hero.webp"); background-size: auto, cover; background-position: 0 0, 88% 50%; }
+  .eyebrow { margin-bottom: 14px; font-size: 13px; }
+  .hero h1 { font-size: min(14.4vw, 84px); white-space: nowrap; line-height: .98; letter-spacing: -.045em; text-shadow: 0 2px 18px rgba(0, 0, 0, .65); }
+  .sub { margin: 16px 0 26px; font-size: 17px; text-wrap: balance; text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+  .actions { gap: 12px; }
+  .actions .btn { flex: 1 1 100%; font-size: 17px; }
+  .portrait { height: auto; aspect-ratio: 986 / 1048; border-left: 0; border-top: 1px solid #6A5238; }
+  .vault { padding: 44px var(--gutter) 48px; }
+  .vault-head { gap: 18px; }
+  h2 { font-size: 42px; }
+  .wall { grid-template-columns: minmax(0, 1fr); padding: 6px; }
+  .cell { padding: 14px 16px 18px; }
+  .cell .num { font-size: 42px; line-height: 50px; }
+  .cell h3 { font-size: 25px; line-height: 27px; }
+  .go { min-height: 44px; font-size: 15px; background: rgba(12, 9, 6, .72); }
+  .wide .cell { flex-direction: column; align-items: flex-start; min-height: 230px; padding: 20px 16px 18px; background-image: linear-gradient(#140E0B 46%, rgba(20, 14, 11, 0) 72%), var(--img); background-size: auto, auto 136px; background-position: 0 0, 100% 100%; background-color: #140E0B; }
+  .wide .go { margin-top: auto; }
+  .access { flex-direction: column; align-items: stretch; height: auto; padding-block: 36px; gap: 22px; }
+  .access h2 { font-size: 40px; }
+  .access p { margin-top: 8px; font-size: 17px; }
+  .footer { padding-block: 18px; font-size: 15px; }
 }
-
-/* Phones held sideways */
-@media (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
-  .hero { --h: max(100svh, 330px); height: var(--h); }
-  .top { padding-block: 10px; }
-  .top img { height: 42px; }
-  .portrait { position: absolute; width: auto; max-width: none; height: 128%; margin: 0; bottom: auto; top: 46px; }
-  .hero-text { position: absolute; left: 53%; right: var(--edge); top: 60px; bottom: 0; padding: 0 0 14px; }
-  .hero h1 { font-size: min(9vw, 17svh); }
-  .hero-sub { margin-top: 2px; font-size: 14px; line-height: 1.4; }
-  .actions { margin-top: 14px; }
-  .actions .btn { flex: 0 1 auto; min-height: 48px; padding: 0 22px; font-size: 15px; }
-  .actions .link { display: none; }
-  .band { flex-direction: row; align-items: center; min-height: 320px; }
-  .band > img { position: absolute; height: 100%; aspect-ratio: auto; margin: 0; -webkit-mask-image: none; mask-image: none; object-position: 100% 50%; }
-  .band-text { width: 52%; padding: 36px 0 36px var(--edge); }
-  .band-text h2 { font-size: 40px; }
-  .buybar .btn { min-height: 48px; }
-}
-
 @media (max-width: 350px) {
-  .top img { height: 38px; }
-  .cap h3 { font-size: 20px; }
-  .cap .link { font-size: 14px; }
-}
-@media (hover: none) {
-  .item:hover .pic img { transform: none; }
-  .btn:hover { background: var(--ink); color: var(--white); }
-  .btn-gold:hover { background: var(--gold); color: var(--ink); }
-  .btn:active { opacity: .85; }
+  .cell .num { font-size: 36px; line-height: 40px; }
+  .cell h3 { font-size: 21px; line-height: 23px; }
+  .brand { font-size: 11.5px; letter-spacing: .1em; }
+  .nav { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -185,94 +146,52 @@ a.link:hover, a:hover > .cap .link { background-size: 0 1px; }
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<main id="main">
-
-  <section class="hero">
-    <header class="top">
-      <a href="#main"><img src="images/logo-horizontal-ink.svg" alt="City Harvest Network" width="2173" height="549"></a>
-      <nav aria-label="Main">
-        <a href="#vault">Resources</a>
-        <a href="#access">Vault Access</a>
-      </nav>
-    </header>
-    <div class="hero-text">
-      <h1>Unlock 70<br>Years of<br>Legacy</h1>
-      <p class="hero-sub"><b>CHN Vault 2027</b> Celebrating Pastor Rod Parsley’s 70th birthday</p>
-      <div class="actions">
-        <a class="btn" href="#access">Get Vault Access for $70</a>
-        <a class="link" href="#vault">Explore Resources</a>
-      </div>
-    </div>
-    <img class="portrait" src="images/pastor-rod-parsley.webp" srcset="images/pastor-rod-parsley-800.webp 800w, images/pastor-rod-parsley.webp 1200w" sizes="(max-width: 760px) 100vw, 45vw" alt="Pastor Rod Parsley laughing, wearing a blue plaid jacket" width="1200" height="1681" fetchpriority="high">
-  </section>
-
-  <section class="vault" id="vault">
-    <div class="inner">
-      <div class="vault-head">
-        <h2>Inside the Vault</h2>
-        <p>Seven collections from Pastor Rod Parsley, all opened with one gift.</p>
-      </div>
-
-      <!-- LINKS TO REPLACE: each collection points to #access until its own page exists. -->
-      <ul class="grid">
-        <li class="w8"><a class="item" href="#access">
-          <div class="pic"><img src="images/sermon-outlines.webp" alt="" loading="lazy"></div>
-          <div class="cap"><h3>70 Sermon Outlines</h3><span class="link">Browse Sermons</span></div>
-        </a></li>
-        <li><a class="item" href="#access">
-          <div class="pic"><img src="images/offering-outlines.webp" alt="" loading="lazy"></div>
-          <div class="cap"><h3>70 Offering Outlines</h3><span class="link">Browse Outlines</span></div>
-        </a></li>
-        <li><a class="item" href="#access">
-          <div class="pic"><img src="images/altar-call-moments.webp" alt="" loading="lazy"></div>
-          <div class="cap"><h3>70 Altar Call Moments</h3><span class="link">Watch Moments</span></div>
-        </a></li>
-        <li class="w8"><a class="item" href="#access">
-          <div class="pic"><img src="images/scriptures.webp" alt="" loading="lazy"></div>
-          <div class="cap"><h3>70 Scriptures That Changed Pastor Rod Parsley’s Life</h3><span class="link">Read Scriptures</span></div>
-        </a></li>
-        <li class="w6"><a class="item" href="#access">
-          <div class="pic"><img src="images/tips-from-legacy.webp" alt="" loading="lazy"></div>
-          <div class="cap"><h3>70 Tips from Legacy</h3><span class="link">Read Tips</span></div>
-        </a></li>
-        <li class="w6"><a class="item" href="#access">
-          <div class="pic"><img src="images/books.webp" alt="" loading="lazy"></div>
-          <div class="cap"><h3>70 Digital Downloads of Pastor Parsley’s Books</h3><span class="link">Browse Books</span></div>
-        </a></li>
-      </ul>
-    </div>
-    <div class="buybar">
-      <!-- LINK TO REPLACE: same checkout URL as the final button. -->
-      <a class="btn btn-gold" href="#access">Get Vault Access for $70</a>
-    </div>
-  </section>
-
-  <section class="band interviews" id="interviews">
-    <img src="images/interviews.webp" alt="" loading="lazy" width="2000" height="1000">
-    <div class="band-text">
-      <h2>Recorded Interviews with Pastor Rod Parsley</h2>
-      <a class="link" href="#access">Watch Interviews</a>
-    </div>
-  </section>
-
-  <section class="band access" id="access">
-    <img src="images/vault-door.webp" alt="" loading="lazy" width="2000" height="1250">
-    <div class="band-text">
-      <h2>Get Vault Access</h2>
-      <p>One gift unlocks the complete digital collection.</p>
-      <!-- LINK TO REPLACE: put the checkout or giving page URL here. -->
-      <a class="btn btn-gold" href="#access">Get Vault Access for $70</a>
-    </div>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <img src="images/logo.svg" alt="City Harvest Network" width="1164" height="989">
-  <nav aria-label="Footer">
+<header class="header">
+  <a class="brand" href="#main">CITY HARVEST NETWORK</a>
+  <nav class="nav" aria-label="Main">
     <a href="#vault">Resources</a>
     <a href="#access">Vault Access</a>
   </nav>
-</footer>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">CHN VAULT 2027</p>
+      <h1>Unlock 70 Years<br>of Legacy</h1>
+      <p class="sub">Celebrating Pastor Rod Parsley’s 70th birthday</p>
+      <div class="actions">
+        <a class="btn" href="#access">Get Vault Access · $70</a>
+        <a class="btn btn-line" href="#vault">Explore Resources</a>
+      </div>
+    </div>
+    <img class="portrait" src="images/pastor-rod-parsley.webp" alt="Pastor Rod Parsley smiling in a dark plaid jacket" width="986" height="1048" fetchpriority="high">
+  </section>
+
+  <section class="vault" id="vault">
+    <div class="vault-head"><h2>Inside the Vault</h2></div>
+    <!-- LINKS TO REPLACE: each collection points to #access until its own page exists. -->
+    <ul class="wall">
+      <li><a class="cell" href="#access" style="--img: url('images/sermon-outlines.webp')"><span class="num">70</span><h3>Sermon Outlines</h3><span class="go">Browse Sermons <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+      <li><a class="cell" href="#access" style="--img: url('images/offering-outlines.webp')"><span class="num">70</span><h3>Offering Outlines</h3><span class="go">Browse Outlines <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+      <li><a class="cell" href="#access" style="--img: url('images/altar-call-moments.webp')"><span class="num">70</span><h3>Altar Call Moments</h3><span class="go">Watch Moments <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+      <li><a class="cell" href="#access" style="--img: url('images/scriptures.webp')"><span class="num">70</span><h3>Scriptures That<br>Changed Pastor<br>Rod Parsley’s Life</h3><span class="go">Read Scriptures <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+      <li><a class="cell" href="#access" style="--img: url('images/tips-from-legacy.webp')"><span class="num">70</span><h3>Tips from Legacy</h3><span class="go">Read Tips <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+      <li><a class="cell" href="#access" style="--img: url('images/books.webp')"><span class="num">70</span><h3>Digital Downloads of<br>Pastor Parsley’s Books</h3><span class="go">Browse Books <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+      <li class="wide"><a class="cell" href="#access" style="--img: url('images/interviews.webp')"><h3>Recorded Interviews with Pastor Rod Parsley</h3><span class="go">Watch Interviews <svg viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10"/></svg></span></a></li>
+    </ul>
+  </section>
+
+  <section class="access" id="access">
+    <div>
+      <h2>Get Vault Access</h2>
+      <p>One gift unlocks the complete digital collection.</p>
+    </div>
+    <!-- LINK TO REPLACE: put the checkout or giving page URL here. -->
+    <a class="btn" href="#access">Get Vault Access · $70</a>
+  </section>
+</main>
+
+<footer class="footer">City Harvest Network</footer>
 </body>
 </html>

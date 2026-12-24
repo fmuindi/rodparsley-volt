@@ -6,14 +6,11 @@ Plain HTML and CSS, with no build step. Open `index.html` in a browser, or uploa
 
 ## Files
 
-- `index.html`: the page and its styles. Colours and fonts are set in `:root` at the top of the stylesheet.
-- `images/`: vector logos, the portrait in two sizes, and a 3D-rendered still life for each collection.
-- `fonts/`: Libre Caslon Display (headlines) and Montserrat (body), both under the SIL Open Font License.
+- `index.html`: the page and its styles. Colours and fonts are set in `:root` at the top of the stylesheet. The design width is 1440px, where 1rem = 16px, and the desktop layout scales in proportion.
+- `images/`: the vault door, the portrait, one picture for each collection, and the favicon.
+- `fonts/`: Liberation Serif and Liberation Sans, under the SIL Open Font License.
 
 ## Before launch
 
-Search `index.html` for `TO REPLACE`:
-
-- Checkout URL, in two places: the button that stays on screen on phones, and the final button.
-- The seven collection links, which currently jump to the Get Vault Access section.
-- `images/logo-horizontal-ink.svg` is a side-by-side, one-colour arrangement of the CHN logo. Get it approved or swap in the official version.
+- Search `index.html` for `TO REPLACE`: the checkout URL on the final button, and the seven collection links, which currently jump to the Get Vault Access section.
+- The pictures were recovered from a 1267px-wide design image. Swap in the original artwork files if they are available.
