@@ -1,4 +1,4 @@
-/* Shared by sermons.html and every page in /sermons. Colours match index.html. */
+/* Shared by every list and reading page. Colours match index.html. */
 @font-face { font-family: "Vault Serif"; src: url("../fonts/liberationserif-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Vault Serif"; src: url("../fonts/liberationserif-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Vault Serif"; src: url("../fonts/liberationserif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
@@ -148,5 +148,43 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-/* The sermons are for reading on the site, so printing and saving as PDF give a short notice. */
+/* ---- Offerings, lessons and scriptures ---- */
+.band-offerings, .band-lessons, .band-scriptures { background-color: #0B0907; background-repeat: no-repeat; background-size: auto, 46% auto; background-position: 0 0, 100% 45%; }
+.band-offerings { background-image: linear-gradient(90deg, #0B0907 56%, rgba(11, 9, 7, 0) 72%), url("../images/offering-outlines.webp"); }
+.band-lessons { background-image: linear-gradient(90deg, #0B0907 56%, rgba(11, 9, 7, 0) 72%), url("../images/tips-from-legacy.webp"); }
+.band-scriptures { background-image: linear-gradient(90deg, #0B0907 56%, rgba(11, 9, 7, 0) 72%), url("../images/scriptures.webp"); }
+.sheet li ul { margin-top: .45em; }
+.sheet li li { position: relative; margin-top: .3em; padding-left: 1.2em; }
+.sheet li li::before { content: ""; position: absolute; left: .1em; top: .74em; width: .55em; height: 1px; background: #A87420; }
+.nw { white-space: nowrap; }
+.sheet section > p { margin-top: 1.1em; padding-left: 2.61em; text-wrap: pretty; }
+.sheet section > .call { margin-top: 1.3em; font-size: 1.2em; line-height: 1.3; padding-left: 2.17em; }
+.sheet .end > p, .sheet .end > .call { padding-left: 0; }
+.sheet .plain h2 { display: block; }
+.sheet > .plain:first-child { padding-top: 0; }
+.sheet .plain + .plain { margin-top: 3.2em; border-top: 1px solid var(--rule); }
+.sheet .intro { margin-top: .7em; padding-left: 0; color: var(--ink-soft); }
+.sheet .items { margin: 0; padding: 0; list-style: none; }
+.sheet .items > li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); margin-top: 1.7em; }
+.sheet .items .n { color: #8A5A0C; font-size: 1.32em; line-height: 1.2; }
+.sheet .items h3 { font-size: 1.32em; line-height: 1.2; letter-spacing: -.01em; text-wrap: pretty; }
+.sheet .items p { margin-top: .4em; text-wrap: pretty; }
+.sheet .items .ref { white-space: nowrap; }
+.sheet .source { margin-top: 2em; padding-left: 0; color: var(--ink-soft); font: 400 .76em/1.5 var(--sans); }
+.sheet .verses > li { margin-top: 0; padding: .95em 0; border-top: 1px solid var(--rule); }
+.sheet .verses { margin-top: 1.4em; border-bottom: 1px solid var(--rule); }
+.sheet .verses h3 { color: #7A4F0B; font-size: 1em; font-weight: 700; line-height: 1.4; }
+.sheet .verses .n { font-size: 1em; line-height: 1.4; }
+.sheet .verses p { margin-top: .1em; font-size: 1.18em; line-height: 1.35; }
+
+@media (max-width: 700px) {
+  .band-offerings, .band-lessons, .band-scriptures { background-size: auto, cover; background-position: 0 0, 100% 45%; }
+  .band-offerings { background-image: linear-gradient(90deg, rgba(11, 9, 7, .93) 35%, rgba(11, 9, 7, .55)), url("../images/offering-outlines.webp"); }
+  .band-lessons { background-image: linear-gradient(90deg, rgba(11, 9, 7, .93) 35%, rgba(11, 9, 7, .55)), url("../images/tips-from-legacy.webp"); }
+  .band-scriptures { background-image: linear-gradient(90deg, rgba(11, 9, 7, .93) 35%, rgba(11, 9, 7, .55)), url("../images/scriptures.webp"); }
+  .sheet section > p, .sheet section > .call { padding-left: 0; }
+  .sheet .items > li { grid-template-columns: 2.1em minmax(0, 1fr); }
+}
+
+/* These pages are for reading on the site, so printing and saving as PDF give a short notice. */
 @media print { body > *:not(.only-print) { display: none !important; } .only-print { display: block; color: #000; } body { background: #fff; } }
