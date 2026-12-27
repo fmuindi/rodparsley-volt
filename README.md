@@ -7,10 +7,14 @@ Plain HTML and CSS, with no build step. Open `index.html` in a browser, or uploa
 ## Files
 
 - `index.html`: the page and its styles. Colours and fonts are set in `:root` at the top of the stylesheet. The design width is 1440px, where 1rem = 16px, and the desktop layout scales in proportion.
+- `sermons.html`: the list of sermon outlines.
+- `sermons/`: one reading page per sermon.
+- `css/sermons.css`: styles for the sermon list and reading pages.
 - `images/`: the vault door, the portrait, one picture for each collection, and the favicon.
 - `fonts/`: Liberation Serif and Liberation Sans, under the SIL Open Font License.
 
 ## Before launch
 
-- Search `index.html` for `TO REPLACE`: the checkout URL on the final button, and the seven collection links, which currently jump to the Get Vault Access section.
+- Search `index.html` for `TO REPLACE`: the checkout URL on the final button, and the six collection links still without a page, which currently jump to the Get Vault Access section.
 - The pictures were recovered from a 1267px-wide design image. Swap in the original artwork files if they are available.
+- The sermon pages have no access control. Put them behind a login or membership system if they should only open after payment.
